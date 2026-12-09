@@ -1,0 +1,2 @@
+load("/Users/zhangyang/Desktop/Lifehistory_coevolution/result2/PPA/bird_PPA_BM.RData")
+load("/Users/zhangyang/Desktop/Lifehistory_coevolution/result2/PPA/reptile_PPA_results.RData")

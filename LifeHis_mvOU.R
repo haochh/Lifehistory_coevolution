@@ -29,7 +29,11 @@ library(patchwork)
 #-------------------------------------
 
 ### 1 Scale the maximum tree height to 1
+<<<<<<< Updated upstream
 mammal_tree <- read.tree("last_mammal_tree.tre")
+=======
+mammal_tree <- read.tree("Data/last_mammal_tree.tre")
+>>>>>>> Stashed changes
 tree_height <-mvSLOUCH::phyltree_paths(mammal_tree)$tree_height
 mammal_tree_scaled <- mammal_tree
 mammal_tree_scaled$edge.length <- mammal_tree_scaled$edge.length/tree_height
@@ -37,7 +41,11 @@ mammal_tree_scaled$edge.length <- mammal_tree_scaled$edge.length/tree_height
 mvSLOUCH::phyltree_paths(mammal_tree_scaled)$tree_height
 
 ### 2 Prepare the data to have the order of columns constrained
+<<<<<<< Updated upstream
 mammal_data <- read.csv("mammal_data_corrected.csv")
+=======
+mammal_data <- read.csv("Data/mammal_data_corrected.csv")
+>>>>>>> Stashed changes
 mammal_data <- mammal_data[,1:6]
 mammal_data <- mammal_data %>% column_to_rownames(var = "X")
 colnames(mammal_data) <- c("OS", "DT", "AL", "CS", "CF")
@@ -53,7 +61,11 @@ mammal_data_ordered <- as.matrix(mammal_data_ordered)
 # We thus convert the PPA matrix for each candidate model to its corresponding A matrix. See Materials and Methods for details.
 
 ### 1 Load PPA results for mammal
+<<<<<<< Updated upstream
 load("mammal_PPA_results.RData")
+=======
+load("result/mvOU/mammal_PPA_results.RData")
+>>>>>>> Stashed changes
 length(PPA_mammals[["model_set"]]) # = 32
 
 ### 2 Convert PPA matrix to A matrix
@@ -160,14 +172,21 @@ Mammal_SyyDiagonal_OUOU_fit_niter500 <- foreach(
 
 
 stopCluster(cl)
+<<<<<<< Updated upstream
 ### 2 Save the result dataframe
 save(Mammal_SyyDiagonal_OUOU_fit_niter500, "Mammal_SyyDiagonal_OUOU_fit_niter500.RData")
+=======
+>>>>>>> Stashed changes
 
 #---------------------------------------------------------------------------------------------------------------------------------
 #        Step 4: Model diagnosis: Final the best solution across various candidate models and staring points based on AICc 
 #---------------------------------------------------------------------------------------------------------------------------------
 ### 1 Load the pre-computed mvOU outputs from the Step 3
+<<<<<<< Updated upstream
 load("Mammal_SyyDiagonal_OUOU_fit_niter500.RData")
+=======
+load("result/mvOU/Mammal_SyyDiagonal_OUOU_fit_niter500.RData")
+>>>>>>> Stashed changes
 length(unique(Mammal_SyyDiagonal_OUOU_fit_niter500$Model)) # number of models = 32
 
 ### 2 Get the best model: Model == "Model_6" & Iteration == 56; AICc = 10551.90
@@ -352,6 +371,7 @@ result_constrained_Model_6_mammal_OU_niter100 <- foreach(
 
 stopCluster(cl)
 
+<<<<<<< Updated upstream
 ### 4 Save the results
 save(result_constrained_Model_6_mammal_OU_niter100, file = "result_constrained_Model_6_mammal_OU_niter100.RData")
 
@@ -359,6 +379,13 @@ save(result_constrained_Model_6_mammal_OU_niter100, file = "result_constrained_M
 #   Step 8:  Select the best model which deciphers the directional coevolution among traits  
 #----------------------------------------------------------------------------------------------
 load("result_constrained_Model_6_mammal_OU_niter100.RData")
+=======
+#----------------------------------------------------------------------------------------------
+#   Step 8:  Select the best model which deciphers the directional coevolution among traits  
+#----------------------------------------------------------------------------------------------
+### Load the pre-computated mvOU results
+load("result/mvOU/result_constrained_Model_6_mammal_OU_niter100.RData")
+>>>>>>> Stashed changes
 
 ### 1 Get the summary of AICc for each run
 causal_constrained_mammal_OU_dignosis <- data.frame()
@@ -384,11 +411,19 @@ causal_constrained_mammal_OU_dignosis %>%
 
 causal_constrained_mammal_OU_best <- result_constrained_Model_6_mammal_OU_niter100[[5]][[55]]
 
+<<<<<<< Updated upstream
 ### 3 Get the best A matrix
 A.causal_constrained_mammal_OU_best <- causal_constrained_mammal_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
 
 
 ### 4 Get the eigen-decomposition results of the A matrix
+=======
+### 3 Get the best A matrix (Figure 5c)
+A.causal_constrained_mammal_OU_best <- causal_constrained_mammal_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
+
+
+### 4 Get the eigen-decomposition results of the A matrix (Table 1)
+>>>>>>> Stashed changes
 half.t.mammal_OU <- rbind(causal_constrained_mammal_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["directions"]],
                           causal_constrained_mammal_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["halflives"]])
 
@@ -404,7 +439,11 @@ half.t.mammal_OU <- rbind(causal_constrained_mammal_OU_best[["FinalFound"]][["Pa
 #      Step 1: Data preparation 
 #-------------------------------------
 ### 1 Scale the maximum tree height to 1
+<<<<<<< Updated upstream
 bird_tree <- read.tree("last_bird_tree.tre")
+=======
+bird_tree <- read.tree("Data/last_bird_tree.tre")
+>>>>>>> Stashed changes
 tree_height <- mvSLOUCH::phyltree_paths(bird_tree)$tree_height
 bird_tree_scaled <- bird_tree
 bird_tree_scaled$edge.length <- bird_tree_scaled$edge.length/tree_height
@@ -413,7 +452,11 @@ bird_tree_scaled$edge.length <- bird_tree_scaled$edge.length/tree_height
 mvSLOUCH::phyltree_paths(bird_tree_scaled)$tree_height
 
 ### 2 Prepare the data to have the order of columns constrained
+<<<<<<< Updated upstream
 bird_data <- read.csv("bird_data_corrected.csv")
+=======
+bird_data <- read.csv("Data/bird_data_corrected.csv")
+>>>>>>> Stashed changes
 bird_data <- bird_data[,1:6]
 bird_data <- bird_data %>% column_to_rownames(var = "X")
 colnames(bird_data) <- c("OS", "DT", "AL", "CS", "CF")
@@ -428,7 +471,11 @@ bird_data_ordered <- as.matrix(bird_data_ordered)
 # We thus convert the PPA matrix for each candidate model to its corresponding A matrix. See Materials and Methods for details.
 
 ### 1 Load PPA results for bird
+<<<<<<< Updated upstream
 load("bird_PPA_results.RData")
+=======
+load("result/mvOU/bird_PPA_results.RData")
+>>>>>>> Stashed changes
 length(PPA_birds[["model_set"]]) # =32
 
 ### 2 Convert PPA matrix to A matrix
@@ -536,14 +583,21 @@ Bird_SyyDiagonal_OUOU_fit_niter500 <- foreach(
 
 stopCluster(cl)
 
+<<<<<<< Updated upstream
 ### 2 Save the result dataframe
 save(Bird_SyyDiagonal_OUOU_fit_niter500, "Bird_SyyDiagonal_OUOU_fit_niter500.RData")
 
+=======
+>>>>>>> Stashed changes
 #---------------------------------------------------------------------------------------------------------------------------------
 #        Step 4: Model diagnosis: Final the best solution across various candidate models and staring points based on AICc 
 #---------------------------------------------------------------------------------------------------------------------------------
 ### 1 Load the pre-computed mvOU outputs from the Step 3
+<<<<<<< Updated upstream
 load("Bird_SyyDiagonal_OUOU_fit_niter500.RData")
+=======
+load("result/mvOU/Bird_SyyDiagonal_OUOU_fit_niter500.RData")
+>>>>>>> Stashed changes
 length(unique(Bird_SyyDiagonal_OUOU_fit_niter500$Model)) # number of models = 32
 
 ### 2 Get the best model: Model == "Model_3" & Iteration == 27; AICc = 2198.94
@@ -723,6 +777,7 @@ result_constrained_Model_3_bird_OU_niter100 <- foreach(
   return(iteration_result)
 }
 
+<<<<<<< Updated upstream
 
 ### 4 Save the results
 save(result_constrained_Model_3_bird_OU_niter100, file = "result_constrained_Model_3_bird_OU_niter100.RData")
@@ -732,6 +787,13 @@ save(result_constrained_Model_3_bird_OU_niter100, file = "result_constrained_Mod
 #   Step 8:  Select the best model which deciphers the directional coevolution among traits  
 #----------------------------------------------------------------------------------------------
 load("result_constrained_Model_3_bird_OU_niter100.RData")
+=======
+#----------------------------------------------------------------------------------------------
+#   Step 8:  Select the best model which deciphers the directional coevolution among traits  
+#----------------------------------------------------------------------------------------------
+### Load the pre-computated mvOU results
+load("result/mvOU/result_constrained_Model_3_bird_OU_niter100.RData")
+>>>>>>> Stashed changes
 
 ### 1 Get the summary of AICc for each run
 causal_constrained_bird_OU_dignosis <- data.frame()
@@ -757,11 +819,19 @@ causal_constrained_bird_OU_dignosis %>%
 
 causal_constrained_bird_OU_best <- result_constrained_Model_3_bird_OU_niter100[[64]][[58]]
 
+<<<<<<< Updated upstream
 ### 3 Get the best A matrix
 A.causal_constrained_bird_OU_best <- causal_constrained_bird_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
 
 
 ### 4 Get the eigen-decomposition results of the A matrix
+=======
+### 3 Get the best A matrix (Figure 5c)
+A.causal_constrained_bird_OU_best <- causal_constrained_bird_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
+
+
+### 4 Get the eigen-decomposition results of the A matrix (Table 1)
+>>>>>>> Stashed changes
 half.t.bird_OU <- rbind(causal_constrained_bird_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["directions"]],
                         causal_constrained_bird_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["halflives"]])
 
@@ -774,7 +844,11 @@ half.t.bird_OU <- rbind(causal_constrained_bird_OU_best[["FinalFound"]][["ParamS
 #      Step 1: Data preparation 
 #-------------------------------------
 ### 1 Scale the maximum tree height to 1
+<<<<<<< Updated upstream
 reptile_tree <- read.tree("last_reptile_tree.tre")
+=======
+reptile_tree <- read.tree("Data/last_reptile_tree.tre")
+>>>>>>> Stashed changes
 tree_height <-mvSLOUCH::phyltree_paths(reptile_tree)$tree_height
 reptile_tree_scaled <- reptile_tree
 reptile_tree_scaled$edge.length <- reptile_tree_scaled$edge.length/tree_height
@@ -783,7 +857,11 @@ reptile_tree_scaled$edge.length <- reptile_tree_scaled$edge.length/tree_height
 mvSLOUCH::phyltree_paths(reptile_tree_scaled)$tree_height
 
 ### 2 Prepare the data to have the order of columns constrained
+<<<<<<< Updated upstream
 reptile_data <- read.csv("reptile_data_corrected.csv")
+=======
+reptile_data <- read.csv("Data/reptile_data_corrected.csv")
+>>>>>>> Stashed changes
 reptile_data <- reptile_data[,1:6]
 reptile_data <- reptile_data %>% column_to_rownames(var = "X")
 colnames(reptile_data) <- c("OS", "DT", "AL", "CS", "CF")
@@ -798,7 +876,11 @@ reptile_data_ordered <- as.matrix(reptile_data_ordered)
 # We thus convert the PPA matrix for each candidate model to its corresponding A matrix. See Materials and Methods for details.
 
 ### 1 Load PPA results for reptiles
+<<<<<<< Updated upstream
 load("reptile_PPA_results.RData")
+=======
+load("result/mvOU/reptile_PPA_results.RData")
+>>>>>>> Stashed changes
 length(PPA_reptiles[["model_set"]]) # = 32
 
 ### 2 Convert PPA matrix to A matrix
@@ -906,15 +988,22 @@ Reptile_SyyDiagonal_OUOU_fit_niter500 <- foreach(
 
 stopCluster(cl)
 
+<<<<<<< Updated upstream
 ### 2 Save the result dataframe
 save(Reptile_SyyDiagonal_OUOU_fit_niter500, "Reptile_SyyDiagonal_OUOU_fit_niter500.RData")
 
 
+=======
+>>>>>>> Stashed changes
 #---------------------------------------------------------------------------------------------------------------------------------
 #        Step 4: Model diagnosis: Final the best solution across various candidate models and staring points based on AICc 
 #---------------------------------------------------------------------------------------------------------------------------------
 ### 1 Load the pre-computed mvOU outputs from the Step 3
+<<<<<<< Updated upstream
 load("Reptile_SyyDiagonal_OUOU_fit_niter500.RData")
+=======
+load("result/mvOU/Reptile_SyyDiagonal_OUOU_fit_niter500.RData")
+>>>>>>> Stashed changes
 
 length(unique(Reptile_SyyDiagonal_OUOU_fit_niter500$Model)) # number of models = 32
 
@@ -1098,6 +1187,7 @@ result_constrained_Model_10_reptile_OU_niter100 <- foreach(
 
 stopCluster(cl)
 
+<<<<<<< Updated upstream
 ### 4 Save the results
 save(result_constrained_Model_10_reptile_OU_niter100, file = "result_constrained_Model_10_reptile_OU_niter100.RData")
 
@@ -1105,6 +1195,13 @@ save(result_constrained_Model_10_reptile_OU_niter100, file = "result_constrained
 #   Step 8:  Select the best model which deciphers the directional coevolution among traits  
 #----------------------------------------------------------------------------------------------
 load("result_constrained_Model_10_reptile_OU_niter100.RData")
+=======
+#----------------------------------------------------------------------------------------------
+#   Step 8:  Select the best model which deciphers the directional coevolution among traits  
+#----------------------------------------------------------------------------------------------
+### Load the pre-computated mvOU results
+load("result/mvOU/result_constrained_Model_10_reptile_OU_niter100.RData")
+>>>>>>> Stashed changes
 
 ### 1 Get the summary of AICc for each run
 causal_constrained_reptile_OU_dignosis <- data.frame()
@@ -1131,10 +1228,17 @@ causal_constrained_reptile_OU_dignosis %>%
 
 causal_constrained_reptile_OU_best <- result_constrained_Model_10_reptile_OU_niter100[[52]][[83]]
 
+<<<<<<< Updated upstream
 ### 3 Get the best A matrix
 A.causal_constrained_reptile_OU_best <- causal_constrained_reptile_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
 
 ### 4 Get the eigen-decomposition results of the A matrix
+=======
+### 3 Get the best A matrix (Figure 5c)
+A.causal_constrained_reptile_OU_best <- causal_constrained_reptile_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
+
+### 4 Get the eigen-decomposition results of the A matrix (Table 1)
+>>>>>>> Stashed changes
 half.t.reptile_OU <- rbind(causal_constrained_reptile_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["directions"]],
                            causal_constrained_reptile_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["halflives"]])
 
