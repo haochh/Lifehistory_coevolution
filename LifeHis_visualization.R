@@ -1,38 +1,21 @@
-<<<<<<< Updated upstream
-=======
 
->>>>>>> Stashed changes
 #----------------------------------------------------------------------------#
 #                                                                            #
 #        Zhang et al. Code for generating figures in the main text           #
 #                                                                            #
 #----------------------------------------------------------------------------#
 
-<<<<<<< Updated upstream
-
-
-##### Figure 2: Data overview -----               
-
-=======
 ### ### ### ### ### ### ### ### ### ### ### 
 ###       Figure 2: Data overview       ###                   
 ### ### ### ### ### ### ### ### ### ### ### 
->>>>>>> Stashed changes
 
 #----------------------------------------------------------#
 #  Description: This figure is to display the overview of  #
 #  the life history trait value across species for mammals,#
-<<<<<<< Updated upstream
-#  birds and reptiles, respectively.                       #
-#----------------------------------------------------------#
-
-
-=======
 #  birds and reptiles, respectively. The taxonomy info     #
 #  and the trait names were added manually.                #
 #----------------------------------------------------------#
 
->>>>>>> Stashed changes
 # Load packages
 
 library(tidyverse)
@@ -51,15 +34,9 @@ library(patchwork)
 #              Mammal              #
 #---- ---- ---- ---- ---- ---- ----# 
 # Data is not scaled
-<<<<<<< Updated upstream
-mammal_data <- read.csv("all_mammal_data.csv")
-# Tree is not scaled
-mammal_tree <- read.tree("last_mammal_tree.tre")
-=======
 mammal_data <- read.csv("Data/all_mammal_data.csv")
 # Tree is not scaled
 mammal_tree <- read.tree("Data/last_mammal_tree.tre")
->>>>>>> Stashed changes
 
 ##### Layer 1: Tree + Geologic timescale -----
 # Calculate maximum tree height (root age)
@@ -168,30 +145,15 @@ p4 <- p3 +
 p4
 
 ##### Layer 3: Life History data -----
-<<<<<<< Updated upstream
-# Load scaled data
-load("mammal_data_ordered.RData")
-head(mammal_data_ordered)
-
-mammal_data_ordered <- mammal_data_ordered %>%
-  rownames_to_column(var = "Species")
-=======
 
 head(mammal_data)
->>>>>>> Stashed changes
 
 # DT
 pDT <- p4 +
   geom_fruit(
-<<<<<<< Updated upstream
-    data = subset(mammal_data, Development.time >= 0 & Development.time <= 3000), # Filter data here: (0, 3000)
-    geom = geom_bar,
-    mapping = aes(x = Development.time, y = Species, fill = Development.time),
-=======
     data = subset(mammal_data, DT >= 0 & DT <= 3000), # Filter data here: (0, 3000) 
     geom = geom_bar,
     mapping = aes(x = DT, y = Species, fill = DT),
->>>>>>> Stashed changes
     offset = 0.1,
     pwidth = 0.3,
     stat = "identity",
@@ -224,15 +186,9 @@ pDT <- p4 +
 pOS <- pDT +
   new_scale_fill() +
   geom_fruit(
-<<<<<<< Updated upstream
-    data = subset(mammal_data, Offspring.size  >= 0 & Offspring.size  <= 5000), # Filter data here: (0, 5000)
-    geom = geom_bar,
-    mapping = aes(x = Offspring.size, y = Species, fill = Offspring.size),
-=======
     data = subset(mammal_data, OS  >= 0 & OS  <= 5000), # Filter data here: (0, 5000)
     geom = geom_bar,
     mapping = aes(x = OS, y = Species, fill = OS),
->>>>>>> Stashed changes
     offset = 0.05,
     pwidth = 0.3,
     stat = "identity",
@@ -262,24 +218,14 @@ pOS <- pDT +
 
 # AL
 head(mammal_data)
-<<<<<<< Updated upstream
-hist(mammal_data$Adult.lifespan, breaks = 50)
-=======
 hist(mammal_data$AL, breaks = 50) 
->>>>>>> Stashed changes
 
 pAL <- pOS +
   new_scale_fill() +
   geom_fruit(
-<<<<<<< Updated upstream
-    data = subset(mammal_data, Adult.lifespan  >= 0 & Adult.lifespan  <= 20000), # Filter data here: (0, 20000)
-    geom = geom_bar,
-    mapping = aes(x = Adult.lifespan, y = Species, fill = Adult.lifespan),
-=======
     data = subset(mammal_data, AL  >= 0 & AL  <= 20000), # Filter data here: (0, 20000)
     geom = geom_bar,
     mapping = aes(x = AL, y = Species, fill = AL),
->>>>>>> Stashed changes
     offset = 0.05,
     pwidth = 0.3,
     stat = "identity",
@@ -309,11 +255,7 @@ pAL <- pOS +
 
 # CS
 head(mammal_data)
-<<<<<<< Updated upstream
-hist(mammal_data$Clutch.size, breaks = 50)
-=======
 hist(mammal_data$CS, breaks = 50)   
->>>>>>> Stashed changes
 
 pCS <- pAL +
   new_scale_fill() +
@@ -321,11 +263,7 @@ pCS <- pAL +
     data = mammal_data,
     #data = subset(mammal_data, Clutch.size  >= 0 & Clutch.size  <= 20000), # Filter data here: (0, 20000)
     geom = geom_bar,
-<<<<<<< Updated upstream
-    mapping = aes(x = Clutch.size, y = Species, fill = Clutch.size),
-=======
     mapping = aes(x = CS, y = Species, fill = CS),
->>>>>>> Stashed changes
     offset = 0.05,
     pwidth = 0.3,
     stat = "identity",
@@ -354,29 +292,17 @@ pCS <- pAL +
   ) 
 
 
-<<<<<<< Updated upstream
-# CS
-head(mammal_data)
-hist(mammal_data$Clutch.frequency, breaks = 50)
-=======
 # CF 
 head(mammal_data)
 hist(mammal_data$CF, breaks = 50)  
->>>>>>> Stashed changes
 
 pCF <- pCS +
   new_scale_fill() +
   geom_fruit(
     data = mammal_data,
-<<<<<<< Updated upstream
-    #data = subset(mammal_data, Clutch.size  >= 0 & Clutch.size  <= 20000), # Filter data here: (0, 20000)
-    geom = geom_bar,
-    mapping = aes(x = Clutch.frequency, y = Species, fill = Clutch.frequency),
-=======
     #data = subset(mammal_data, CF  >= 0 & CF  <= 20000), # Filter data here: (0, 20000)
     geom = geom_bar,
     mapping = aes(x = CF, y = Species, fill = CF),
->>>>>>> Stashed changes
     offset = 0.05,
     pwidth = 0.3,
     stat = "identity",
@@ -406,27 +332,15 @@ pCF <- pCS +
   theme(legend.position = "none")
 
 pMammal <- pCF
-<<<<<<< Updated upstream
-pdf(file = "/Users/user/Chunhui/Zhang_mammal/revision/Visualization/fig1_test.pdf", height = 14.36, width = 22)
 pMammal
-dev.off()
-=======
-pMammal
->>>>>>> Stashed changes
 
 #---- ---- ---- ---- ---- ---- ----# 
 #               Bird               #
 #---- ---- ---- ---- ---- ---- ----# 
 # Data is not scaled
-<<<<<<< Updated upstream
-bird_data <- read.csv("all_bird_data.csv")
-# Tree is not scaled
-bird_tree <- read.tree("last_bird_tree.tre")
-=======
 bird_data <- read.csv("Data/all_bird_data.csv")
 # Tree is not scaled
 bird_tree <- read.tree("Data/last_bird_tree.tre")
->>>>>>> Stashed changes
 
 ##### Layer 1: Tree + Geologic timescale -----
 # Calculate maximum tree height (root age)
@@ -517,11 +431,6 @@ p4.b <- p3.b +
 
 p4.b
 
-<<<<<<< Updated upstream
-
-
-=======
->>>>>>> Stashed changes
 ##### Layer 3: Life History data -----
 # DT
 head(bird_data)
@@ -720,27 +629,15 @@ pBird <- pCF.b
 p.final <- (pBird/pMammal)+
   plot_layout(heights = c(1.44, 7.18))
 
-<<<<<<< Updated upstream
-pdf(file = "/Users/user/Chunhui/Zhang_mammal/revision/Visualization/fig1_test.pdf", height = 17.24, width = 23)
 p.final
-dev.off()
-=======
-p.final
->>>>>>> Stashed changes
 
 #---- ---- ---- ---- ---- ---- ----# 
 #              Reptile             #
 #---- ---- ---- ---- ---- ---- ----# 
 # Data is not scaled
-<<<<<<< Updated upstream
-reptile_data <- read.csv("all_reptile_data.csv")
-# Tree is not scaled
-reptile_tree <- read.tree("last_reptile_tree.tre")
-=======
 reptile_data <- read.csv("Data/all_reptile_data.csv")
 # Tree is not scaled
 reptile_tree <- read.tree("Data/last_reptile_tree.tre")
->>>>>>> Stashed changes
 
 ##### Layer 1: Tree + Geologic timescale -----
 # Calculate maximum tree height (root age)
@@ -1034,23 +931,6 @@ pCF.r
 
 pReptile <- pCF.r
 
-<<<<<<< Updated upstream
-p.final <- (pMammal/pBird/pReptile)+
-  plot_layout(heights = c(7.18,1.44,4.11))
-
-p.final <- (pBird/pReptile/pMammal)+
-  plot_layout(heights = c(1.44,4.11,7.18))
-
-
-##### Get the final version of figure 1
-pdf(file = "Figure1.pdf", height = 25.46, width = 27)
-p.final
-dev.off()
-
-
-##### Figure 4:  PPA output -----                     
-
-=======
 
 p.final <- (pMammal/pBird/pReptile)+
   plot_layout(heights = c(7.18,1.44,4.11))
@@ -1071,7 +951,6 @@ dev.off()
 #  indicate associations rather than causal relationships. #
 #  Non-significant associations were manually colored grey.#
 #----------------------------------------------------------#
->>>>>>> Stashed changes
 
 ## Load packages
 
@@ -1080,16 +959,6 @@ library(dplyr)
 library(patchwork)
 library(grid)
 
-<<<<<<< Updated upstream
-load("mammal_PPA_results.RData")
-load("bird_PPA_results.RData")
-load("reptile_PPA_results.RData")
-ls()
-
-average_model_mammals <- average(PPA_mammals, avg_method = "full")
-average_model_birds <- average(PPA_birds, avg_method = "full")
-average_model_reptiles <- average(PPA_reptiles, avg_method = "full")
-=======
 
 load("result/PPA/mammal_PPA_results.RData")
 load("result/PPA/bird_PPA_results.RData")
@@ -1099,7 +968,6 @@ load("result/PPA/reptile_PPA_results.RData")
 average_mammals_OU <- phylopath::average(PPA_mammals, avg_method = "full")
 average_birds_OU <- phylopath::average(PPA_birds, avg_method = "full")
 average_reptiles_OU <- phylopath::average(PPA_reptiles, avg_method = "full")
->>>>>>> Stashed changes
 
 manual_layout_data <- data.frame(
   name = c("OS", "CS", "DT", "CF", "AL"),  
@@ -1111,11 +979,7 @@ manual_layout_data <- data.frame(
 # mammals
 
 PPA_mammal <- plot(
-<<<<<<< Updated upstream
-  average_model_mammals, 
-=======
   average_mammals_OU, 
->>>>>>> Stashed changes
   type = "width", 
   labels = NULL, 
   algorithm = "sugiyama",
@@ -1139,11 +1003,7 @@ print(PPA_mammal)
 # birds
 
 PPA_bird <- plot(
-<<<<<<< Updated upstream
-  average_model_birds, 
-=======
   average_birds_OU, 
->>>>>>> Stashed changes
   type = "width", 
   labels = NULL, 
   algorithm = "sugiyama",
@@ -1162,19 +1022,12 @@ PPA_bird <- plot(
 ) + theme(legend.position = "none") + 
   theme(aspect.ratio = 0.7)   
 
-<<<<<<< Updated upstream
-=======
 print(PPA_bird)
->>>>>>> Stashed changes
 
 # reptiles
 
 PPA_reptile <- plot(
-<<<<<<< Updated upstream
-  average_model_reptiles, 
-=======
   average_reptiles_OU, 
->>>>>>> Stashed changes
   type = "width", 
   labels = NULL, 
   algorithm = "sugiyama",
@@ -1193,25 +1046,12 @@ PPA_reptile <- plot(
 ) + theme(legend.position = "none") + 
   theme(aspect.ratio = 0.7)   
 
-<<<<<<< Updated upstream
-=======
 print(PPA_reptile)
->>>>>>> Stashed changes
 
 #----------------------------------------------------------#
 #  Construct the combined dataset using data from Table S6 #
 #----------------------------------------------------------#
 
-<<<<<<< Updated upstream
-
-combined_data$Class <- factor(combined_data$Class,
-                              levels = c("Mammals", "Birds", "Reptiles"))
-
-combined_data <- combined_data %>%
-  mutate(
-    Predictor = factor(Predictor, levels = rev(unique(Predictor))),  
-    id = as.numeric(Predictor),
-=======
 combined_data_OU <- read.csv("result/PPA/combined_data_OU.csv")
 
 combined_data_OU$Class <- factor(combined_data_OU$Class,
@@ -1227,7 +1067,6 @@ plot_combined_data_OU <- combined_data_OU %>%
   mutate(
     Association = factor(Association, levels = rev(unique(relationships))),  
     id = as.numeric(Association),
->>>>>>> Stashed changes
     bg_fill = ifelse(id %% 2 == 0, "gray95", "white"),
     color_by_CI = case_when(
       lower > 0 & upper > 0 ~ "#A90C38FF",    
@@ -1238,15 +1077,9 @@ plot_combined_data_OU <- combined_data_OU %>%
   )
 
 
-<<<<<<< Updated upstream
-forest_all <- ggplot(combined_data, aes(x = Predictor, y = Estimate, 
-                                        shape = Model, color = color_by_CI)) +
-  geom_rect(data = distinct(combined_data, Predictor, id, bg_fill),
-=======
 forest_OU <- ggplot(plot_combined_data_OU, aes(x = Association, y = Estimate, 
                                         shape = Model, color = color_by_CI)) +
   geom_rect(data = distinct(plot_combined_data_OU, Association, id, bg_fill),
->>>>>>> Stashed changes
             aes(xmin = id - 0.5, xmax = id + 0.5,
                 ymin = -Inf, ymax = Inf,
                 fill = bg_fill),
@@ -1279,22 +1112,6 @@ forest_OU <- ggplot(plot_combined_data_OU, aes(x = Association, y = Estimate,
     legend.position = "right"
   ) 
 
-<<<<<<< Updated upstream
-PPA_all <- PPA_mammal | PPA_bird | PPA_reptile 
-
-fig3 <- PPA_all / forest_all
-
-
-##### Get the final version of figure 3
-pdf(file = "Figure3.pdf", height = 25.46, width = 27)
-fig3
-dev.off()
-
-
-
-
-##### Figure 5: mvOU model output -----
-=======
 
 PPA_all <- PPA_mammal | PPA_bird | PPA_reptile 
 
@@ -1310,7 +1127,6 @@ dev.off()
 ### ### ### ### ### ### ### ### ### ### ### ### ### 
 ###          Figure 5: mvOU model output        ###                   
 ### ### ### ### ### ### ### ### ### ### ### ### ### 
->>>>>>> Stashed changes
 
 
 #----------------------------------------------------------#
@@ -1321,8 +1137,6 @@ dev.off()
 # Figure 5a: Model selection for Syy matrix.               #
 # Figure 5b: The best model structure for each group.      #
 # Figure 5c: The final best model for each group.          #
-<<<<<<< Updated upstream
-=======
 #                                                          #
 # The parameters of each path model in Figure 5c were      #
 # manually added by referring to the entries of the best   #
@@ -1330,7 +1144,6 @@ dev.off()
 # arrow from j to i in Figure 5c. These manual             #
 # modifications did not alter any numerical values         # 
 # or parameter estimates.                                  # 
->>>>>>> Stashed changes
 #----------------------------------------------------------#
 
 ## Load packages
@@ -1342,14 +1155,6 @@ library(phylopath)
 library(PCMBaseCpp) 
 library(ggpubr)
 library(patchwork)
-<<<<<<< Updated upstream
-
-
-##### Figure 5a: Syy Matrix, Diagonal vs. UpperTri -----
-
-### AICc: Diagonal
-load("Mammal_SyyDiagonal_OUOU_fit_niter500.RData")
-=======
 library(igraph) 
 
 ##### Figure 5a: Syy Matrix, Diagonal vs. UpperTri -----
@@ -1357,7 +1162,6 @@ library(igraph)
 ### AICc: Diagonal
 load("result/mvOU/Mammal_SyyDiagonal_OUOU_fit_niter500.RData")
 # Table S7
->>>>>>> Stashed changes
 mini_mammal_Diagonal <- Mammal_SyyDiagonal_OUOU_fit_niter500 %>%
   group_by(Model) %>%
   summarise(min_AICc = min(AICc)) %>%
@@ -1367,18 +1171,11 @@ mini_mammal_Diagonal <- Mammal_SyyDiagonal_OUOU_fit_niter500 %>%
   mutate(Syy = "Diagonal")
 
 ### AICc: UpperTri
-<<<<<<< Updated upstream
-load("Mammal_SyyUpperTri_OUOU_fit_niter500.RData")
-Mammal_SyyUpperTri_OUOU_fit_niter500 <- Mammal_SyyUpperTri_OUOU_fit_niter500 %>%
-  filter(Model != "model_null" & Model != "model_full")
-
-=======
 load("result/mvOU/Mammal_SyyUpperTri_OUOU_fit_niter500.RData")
 Mammal_SyyUpperTri_OUOU_fit_niter500 <- Mammal_SyyUpperTri_OUOU_fit_niter500 %>%
   filter(Model != "model_null" & Model != "model_full")
 
 # Table S7
->>>>>>> Stashed changes
 mini_mammal_UpperTri <- Mammal_SyyUpperTri_OUOU_fit_niter500 %>%
   group_by(Model) %>%
   summarise(min_AICc = min(AICc)) %>%
@@ -1414,12 +1211,6 @@ Fig.syy.m <- ggpaired(Syy_comparision_mammal, x = "Syy", y = "min_AICc", id = "M
     plot.title = element_text(size = 18, face = "bold")
   )
 
-<<<<<<< Updated upstream
-
-##### Figure 5b: The best model structure for each group -----
-### 1. Mammal    
-load("Model6_models.RData")
-=======
 Fig.syy.m
 
 ### 2. Bird    
@@ -1534,7 +1325,6 @@ Fig.syy.r
 ##### Figure 5b: The best model structure for each group -----
 ### 1. Mammal    
 load("result/mvOU/Model6_models.RData")
->>>>>>> Stashed changes
 # Name the model list
 Model_6_list <- all_models
 # Get a random matrix
@@ -1564,11 +1354,7 @@ plot(g.m,
      edge.curved = 0)
 
 ### 2. Bird    
-<<<<<<< Updated upstream
-load("Model3_models.RData")
-=======
 load("result/mvOU/Model3_models.RData")
->>>>>>> Stashed changes
 # Name the model list
 Model_3_list <- all_models
 # Get a random matrix
@@ -1601,11 +1387,7 @@ plot(g.b,
 
 
 ### 3. Reptile    
-<<<<<<< Updated upstream
-load("Model10_models.RData")
-=======
 load("result/mvOU/Model10_models.RData")
->>>>>>> Stashed changes
 # Name the model list
 Model_10_list <- all_models
 # Get a random matrix
@@ -1637,14 +1419,8 @@ plot(g.r,
      edge.curved = 0)
 
 ##### Figure 5c: The final best model for each group -----
-<<<<<<< Updated upstream
-
-### 1. Mammal    
-load("result_constrained_Model_6_mammal_OU_niter100.RData")
-=======
 ### 1. Mammal    
 load("result/mvOU/result_constrained_Model_6_mammal_OU_niter100.RData")
->>>>>>> Stashed changes
 # Get the summary of AICc for each run
 causal_constrained_mammal_OU_dignosis <- data.frame()
 for (n in 1:100) {
@@ -1666,11 +1442,7 @@ for (n in 1:100) {
 ### The best model is when Iteration = 5, Model = 55
 causal_constrained_mammal_OU_best <- result_constrained_Model_6_mammal_OU_niter100[[5]][[55]]
 
-<<<<<<< Updated upstream
-### Get the best A matrix
-=======
 ### Get the best A matrix (parameters of this matrix were added to Figure 5c manually)
->>>>>>> Stashed changes
 A.causal_constrained_mammal_OU_best <- causal_constrained_mammal_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
 # Visualization
 A.causal_constrained_mammal_OU_best <- t(A.causal_constrained_mammal_OU_best)
@@ -1697,17 +1469,8 @@ plot(g.m,
      edge.arrow.size = 2.5,
      edge.curved = 0)
 
-<<<<<<< Updated upstream
-### Get the eigen-decomposition results of the A matrix
-half.t.mammal_OU <- rbind(causal_constrained_mammal_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["directions"]],
-                          causal_constrained_mammal_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["halflives"]])
-
-### 2. Bird    
-load("result_constrained_Model_3_bird_OU_niter100.RData")
-=======
 ### 2. Bird    
 load("result/mvOU/result_constrained_Model_3_bird_OU_niter100.RData")
->>>>>>> Stashed changes
 # Get the summary of AICc for each run
 causal_constrained_bird_OU_dignosis <- data.frame()
 for (n in 1:100) {
@@ -1732,11 +1495,7 @@ causal_constrained_bird_OU_dignosis %>%
 
 causal_constrained_bird_OU_best <- result_constrained_Model_3_bird_OU_niter100[[64]][[58]]
 
-<<<<<<< Updated upstream
-### Get the best A matrix
-=======
 ### Get the best A matrix (parameters of this matrix were added to Figure 5c manually)
->>>>>>> Stashed changes
 A.causal_constrained_bird_OU_best <- causal_constrained_bird_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
 # Visualization
 A.causal_constrained_bird_OU_best <- t(A.causal_constrained_bird_OU_best)
@@ -1762,18 +1521,9 @@ plot(g.b,
      vertex.label.cex = 3.5,
      edge.arrow.size = 2.5,
      edge.curved = 0)
-<<<<<<< Updated upstream
-### Get the eigen-decomposition results of the A matrix
-half.t.bird_OU <- rbind(causal_constrained_bird_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["directions"]],
-                        causal_constrained_bird_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["halflives"]])
-
-### 3. Reptile
-load("result_constrained_Model_10_reptile_OU_niter100.RData")
-=======
 
 ### 3. Reptile
 load("result/mvOU/result_constrained_Model_10_reptile_OU_niter100.RData")
->>>>>>> Stashed changes
 # Get the summary of AICc for each run
 causal_constrained_reptile_OU_dignosis <- data.frame()
 for (n in 1:100) {
@@ -1798,11 +1548,7 @@ causal_constrained_reptile_OU_dignosis %>%
 
 causal_constrained_reptile_OU_best <- result_constrained_Model_10_reptile_OU_niter100[[52]][[83]]
 
-<<<<<<< Updated upstream
-### Get the best A matrix
-=======
 ### Get the best A matrix (parameters of this matrix were added to Figure 5c manually)
->>>>>>> Stashed changes
 A.causal_constrained_reptile_OU_best <- causal_constrained_reptile_OU_best[["FinalFound"]][["ParamsInModel"]][["A"]]
 # Visualization
 A.causal_constrained_reptile_OU_best <- t(A.causal_constrained_reptile_OU_best)
@@ -1828,15 +1574,6 @@ plot(g.r,
      vertex.label.cex = 3.5,
      edge.arrow.size = 2.5,
      edge.curved = 0)
-<<<<<<< Updated upstream
-### Get the eigen-decomposition results of the A matrix
-half.t.reptile_OU <- rbind(causal_constrained_reptile_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["directions"]],
-                           causal_constrained_reptile_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["halflives"]])
-
-
-
-
-=======
 
 
 ### ### ### ### ### ### ### ### ### ### ### ### ###  ### ### ### 
@@ -1871,5 +1608,4 @@ half.t.reptile_OU <- rbind(causal_constrained_reptile_OU_best[["FinalFound"]][["
                            causal_constrained_reptile_OU_best[["FinalFound"]][["ParamSummary"]][["phyl.halflife"]][["halflives"]])
 # (Table 1)
 half.t.reptile_OU
->>>>>>> Stashed changes
 
